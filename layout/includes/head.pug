@@ -25,7 +25,7 @@ case globalPageType
 - var isTaxonomyPage = ['tag', 'category', 'archive'].includes(globalPageType) || /^(tags|categories|archives)\//.test(pagePath)
 - var isPaginationPage = page.current && page.current > 1
 - var robotsContent = isTaxonomyPage || isPaginationPage || isErrorPage ? 'noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
-- var canonicalHref = globalPageType === 'home' ? full_url_for('/') : urlNoIndex(null,config.pretty_urls.trailing_index,config.pretty_urls.trailing_html)
+- var canonicalHref = globalPageType === 'home' && !isPaginationPage ? full_url_for('/') : urlNoIndex(null,config.pretty_urls.trailing_index,config.pretty_urls.trailing_html)
 
 meta(charset='UTF-8')
 meta(http-equiv="X-UA-Compatible" content="IE=edge")
